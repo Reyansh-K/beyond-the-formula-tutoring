@@ -206,7 +206,7 @@ export const SUBJECTS: Subject[] = [
     name: 'Physics',
     shortName: 'Physics',
     description:
-      'Physics help — live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
+      'Physics help: live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
     recordings: [],
     resources: [],
   },
@@ -215,7 +215,7 @@ export const SUBJECTS: Subject[] = [
     name: 'Chemistry',
     shortName: 'Chemistry',
     description:
-      'Chemistry foundations — live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
+      'Chemistry foundations: live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
     recordings: [],
     resources: [],
   },
@@ -224,7 +224,7 @@ export const SUBJECTS: Subject[] = [
     name: 'Biology',
     shortName: 'Biology',
     description:
-      'Biology support — live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
+      'Biology support: live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
     recordings: [],
     resources: [],
   },

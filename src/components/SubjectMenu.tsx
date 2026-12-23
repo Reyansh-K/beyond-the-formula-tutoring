@@ -73,7 +73,7 @@ export function SubjectMenu({
             <span className="subject-glyph" aria-hidden>
               {SUBJECT_GLYPHS[s.slug] ?? 'π'}
             </span>
-            <h3>{s.shortName}</h3>
+            <h3>{s.name}</h3>
             <p>{s.description}</p>
             <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
               {comingSoon ? (

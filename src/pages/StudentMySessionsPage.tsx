@@ -549,9 +549,11 @@ export function StudentMySessionsPage() {
                   <article key={hw.id} className="card">
                     <h3 style={{ margin: '0 0 0.35rem' }}>{hw.title}</h3>
                     <p className="muted" style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>
-                      {hw.availability_slots?.session_date
-                        ? formatSessionWhen(hw.availability_slots.session_date)
-                        : 'Session'}
+                      {hw.availability_slots?.session_date ? (
+                        <strong>{formatSessionWhen(hw.availability_slots.session_date)}</strong>
+                      ) : (
+                        'Session'
+                      )}
                       {hw.due_date ? ` · Due ${formatDate(hw.due_date)}` : ''}
                     </p>
                     <p style={{ margin: '0 0 0.75rem', whiteSpace: 'pre-wrap' }}>{hw.body}</p>
@@ -641,9 +643,13 @@ export function StudentMySessionsPage() {
                       <>
                         <p className="muted">
                           Tutor {r.tutor?.display_name} proposed{' '}
-                          {r.proposed_date
-                            ? formatSessionWhen(r.proposed_date, r.proposed_time_note)
-                            : 'a time'}
+                          {r.proposed_date ? (
+                            <strong>
+                              {formatSessionWhen(r.proposed_date, r.proposed_time_note)}
+                            </strong>
+                          ) : (
+                            'a time'
+                          )}
                           {splitTimeNote(r.proposed_time_note).label
                             ? ` (${splitTimeNote(r.proposed_time_note).label})`
                             : ''}

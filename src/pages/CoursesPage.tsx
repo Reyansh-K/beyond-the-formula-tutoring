@@ -97,11 +97,15 @@ export function CoursesListPage() {
                   {c.summary && <p style={{ margin: 0 }}>{c.summary}</p>}
                   <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
                     {c.location_note ? `${c.location_note} · ` : ''}
-                    {c.starts_on && c.ends_on
-                      ? formatSessionRange(c.starts_on, c.ends_on)
-                      : c.starts_on
-                        ? `From ${formatSessionWhen(c.starts_on)}`
-                        : 'Schedule TBA'}
+                    {c.starts_on ? (
+                      <strong>
+                        {c.ends_on
+                          ? formatSessionRange(c.starts_on, c.ends_on)
+                          : `From ${formatSessionWhen(c.starts_on)}`}
+                      </strong>
+                    ) : (
+                      'Schedule TBA'
+                    )}
                   </p>
                   <div>
                     <Link className="btn btn-primary" to={coursePath(subject.slug, c.slug)}>
@@ -295,9 +299,9 @@ export function CourseDetailPage() {
 
       <p className="muted" style={{ marginTop: '0.75rem' }}>
         {course.location_note ? `${course.location_note} · ` : ''}
-        {course.starts_on && course.ends_on
-          ? formatSessionRange(course.starts_on, course.ends_on)
-          : null}
+        {course.starts_on && course.ends_on ? (
+          <strong>{formatSessionRange(course.starts_on, course.ends_on)}</strong>
+        ) : null}
       </p>
 
       {mentors.length > 0 && (
