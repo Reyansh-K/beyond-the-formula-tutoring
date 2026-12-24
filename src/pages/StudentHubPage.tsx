@@ -15,6 +15,7 @@ import {
 } from '@/lib/subjectStats'
 import {
   areaForSubject,
+  canSaveForSubject,
   getArea,
   getSubject,
   SUBJECT_AREAS,
@@ -271,14 +272,18 @@ function CoursePage() {
             <h3>Open questions</h3>
             <FeatureMeta
               count={stats.openQuestions}
-              emptyHint="be the first to ask"
+              emptyHint={canSaveForSubject(subject.slug) ? 'be the first to ask' : 'coming soon'}
               readyHint="open"
             />
           </div>
-          <p className="hub-card-blurb">Ask anything in {subject.shortName}; mentors answer when they can.</p>
+          <p className="hub-card-blurb">
+            {canSaveForSubject(subject.slug)
+              ? `Ask anything in ${subject.shortName}; mentors answer when they can.`
+              : `${subject.shortName} questions will open here soon.`}
+          </p>
           <div className="btn-group">
             <Link className="btn btn-primary" to={questionsPath}>
-              Ask or browse
+              {canSaveForSubject(subject.slug) ? 'Ask or browse' : 'View questions'}
             </Link>
           </div>
         </article>

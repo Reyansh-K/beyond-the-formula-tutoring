@@ -251,12 +251,15 @@ export function HomePage() {
               <Link className="btn btn-primary btn-lg" to="/students">
                 Enter Students <span aria-hidden="true">→</span>
               </Link>
+              <Link className="btn btn-secondary btn-lg" to="/programs">
+                Programs &amp; referrals
+              </Link>
               {isApprovedTutor ? (
-                <Link className="btn btn-secondary btn-lg" to="/mentors/dashboard">
+                <Link className="btn btn-ghost btn-lg" to="/mentors/dashboard">
                   Open Workspace
                 </Link>
               ) : (
-                <Link className="btn btn-secondary btn-lg" to="/mentors/join">
+                <Link className="btn btn-ghost btn-lg" to="/mentors/join">
                   Become a mentor
                 </Link>
               )}
@@ -458,8 +461,9 @@ export function HomePage() {
           <div className="callout callout-brand cta-band">
             <h2>Ready to learn beyond the formula?</h2>
             <p className="muted">
-              Start at the student hub: pick Math or Science, then a course to see its schedule, past
-              sessions, and materials. Sign in when you want to enroll.
+              Start at the student hub: pick Math or Science, then the course you need. Sign in when
+              you want to enroll. Tutoring is free. We are applying for 501(c)(3) status; donations
+              are not represented as tax-deductible until an IRS determination letter arrives.
             </p>
             <div className="btn-group">
               <Link className="btn btn-primary" to="/students">

@@ -15,6 +15,7 @@ import { RequestPage } from '@/pages/RequestPage'
 import { ResourcesPage } from '@/pages/ResourcesPage'
 import { SessionsPage } from '@/pages/SessionsPage'
 import { PastSessionsPage } from '@/pages/PastSessionsPage'
+import { ProgramsPage } from '@/pages/ProgramsPage'
 import { QuestionsDetailPage, QuestionsListPage } from '@/pages/QuestionsPage'
 import { CourseDetailPage, CoursesListPage } from '@/pages/CoursesPage'
 import { MentorProfilePage, MentorsAboutPage } from '@/pages/MentorsAboutPage'
@@ -37,6 +38,7 @@ export default function App() {
                 <Layout>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/programs" element={<ProgramsPage />} />
                     <Route path="/students" element={<StudentHubPage />} />
                     <Route path="/students/resources" element={<ResourcesPage />} />
                     <Route path="/students/resources/:subjectSlug" element={<ResourcesPage />} />

@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY: string
   readonly VITE_VOLUNTEER_INTRO_VIDEO_URL: string
   readonly VITE_YOUTUBE_CHANNEL_URL: string
+  readonly VITE_REFERRAL_FORM_URL?: string
+  readonly VITE_TEXTBOOK_DONATION_FORM_URL?: string
 }
 
 interface ImportMeta {

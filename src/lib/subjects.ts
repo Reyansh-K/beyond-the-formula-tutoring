@@ -261,8 +261,18 @@ export function areaForSubject(subjectSlug: string): SubjectArea | undefined {
   return SUBJECT_AREAS.find((a) => a.subjectSlugs.includes(subjectSlug))
 }
 
-/** Slugs allowed on stuck_questions / courses / availability_slots.subject_slug */
-export const QUESTION_SUBJECT_SLUGS = SUBJECTS.map((s) => s.slug) as string[]
+/**
+ * Slugs the database accepts on stuck_questions / courses / availability_slots.subject_slug.
+ * Science courses are pages only until that database rule changes.
+ */
+export const SAVABLE_SUBJECT_SLUGS = ['precal', 'sat', 'algebra', 'calculus']
+
+/** Subjects that can be picked when saving a session, course, or question. */
+export const SAVABLE_SUBJECTS = SUBJECTS.filter((s) => SAVABLE_SUBJECT_SLUGS.includes(s.slug))
+
+export function canSaveForSubject(slug: string) {
+  return SAVABLE_SUBJECT_SLUGS.includes(slug)
+}
 
 /** Materials under Free Resources (notes, videos, links — not practice tests). */
 export function subjectMaterialCount(subject: Subject) {

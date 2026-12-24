@@ -436,6 +436,14 @@ body {
   justify-self: start;
 }
 
+.programs-grid {
+  margin-bottom: 1.25rem;
+}
+
+.programs-grid > .card {
+  grid-template-rows: auto auto 1fr auto;
+}
+
 .area-grid {
   grid-auto-rows: 1fr;
 }

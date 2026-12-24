@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beyond The Formula — Day 2 Filing · Dec 19, 2026</title>
+  <style>
+    :root {
+      --bg: #eef5f1;
+      --bg-deep: #d7efe4;
+      --surface: #ffffff;
+      --text: #142033;
+      --muted: #4a5568;
+      --accent: #0f6b4c;
+      --accent-hover: #0b553c;
+      --accent-soft: #d7efe4;
+      --border: #b7d4c5;
+      --warn-bg: #fff8e8;
+      --warn-border: #efd49a;
+      --warn-text: #92400e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 50% at 10% -10%, #cfe8da 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 0%, #dce8f2 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .deck {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.5rem, 6vw, 4.5rem);
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .slide.active { display: flex; }
+
+    .slide.title-slide {
+      text-align: left;
+      justify-content: flex-end;
+      padding-bottom: clamp(3rem, 12vh, 6rem);
+    }
+
+    .eyebrow {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      max-width: 18ch;
+    }
+
+    .title-slide h1 { max-width: 24ch; }
+
+    h2 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 42ch;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    li {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      line-height: 1.4;
+      padding-left: 1.35rem;
+      position: relative;
+      max-width: 46ch;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .owner-row, .score-row {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 0.75rem 1.25rem;
+      align-items: baseline;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      line-height: 1.35;
+    }
+
+    .score-row {
+      grid-template-columns: 6.5rem 4.25rem 1fr;
+    }
+
+    .owner-row:last-child, .score-row:last-child { border-bottom: none; }
+
+    .owner-name, .score-name {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .owner-task, .score-detail { color: var(--muted); }
+
+    .badge {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18em 0.5em;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .badge-landed {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .badge-gap {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .callout {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      color: var(--warn-text);
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      line-height: 1.4;
+      max-width: 48ch;
+    }
+
+    .callout strong { color: var(--warn-text); }
+
+    .seq {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.5rem 0 1.25rem;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 600;
+    }
+
+    .seq span {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .seq .arrow {
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      font-weight: 400;
+    }
+
+    .seq .now {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .note {
+      margin-top: 1rem;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--muted);
+      max-width: 48ch;
+      line-height: 1.4;
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(6px);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-bar .brand { font-weight: 600; color: var(--accent); }
+
+    .progress {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .dot.on { background: var(--accent); }
+
+    kbd {
+      font-family: inherit;
+      font-size: 0.8em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1em 0.4em;
+    }
+
+    .big-close {
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      line-height: 1.45;
+      color: var(--text);
+      max-width: 36ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .metrics li { max-width: 48ch; }
+
+    @media (max-width: 720px) {
+      .score-row { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- 1 -->
+    <section class="slide title-slide active" data-title="Title">
+      <p class="eyebrow">Beyond The Formula · Day 2</p>
+      <h1>Filing day</h1>
+      <p class="subtitle">Sat Dec 19, 2026 · stretch ~1.5–2 hrs<br />Adult call → Form 202 packet → parent files if ready</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide" data-title="Goal">
+      <p class="eyebrow">This meeting · 10–15 min</p>
+      <h2>Leave knowing three things</h2>
+      <ul>
+        <li>What Day 1 actually landed — not what we hoped</li>
+        <li>What “file Form 202 today” requires — and when we wait</li>
+        <li>Your Day 2 block — full tasks are in Discord DMs</li>
+      </ul>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide" data-title="Day 1 scorecard">
+      <p class="eyebrow">Honest status</p>
+      <h2>Day 1 — landed vs still open</h2>
+      <div>
+        <div class="score-row">
+          <span class="score-name">Aarnav</span>
+          <span class="badge badge-landed">Landed</span>
+          <span class="score-detail">Drive + CRM + inventory + checklist live</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Krish</span>
+          <span class="badge badge-landed">Landed</span>
+          <span class="score-detail">Purpose sentence + bylaws v1 Doc — needs revision</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Jerry</span>
+          <span class="badge badge-gap">Partial</span>
+          <span class="score-detail">127 schools + 18 libraries — not a send list yet</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Guhan</span>
+          <span class="badge badge-landed">Landed</span>
+          <span class="score-detail">Adult advisor found · legal name Beyond The Formula</span>
+        </div>
+        <div class="score-row">
+          <span class="score-name">Adhav</span>
+          <span class="badge badge-gap">Open</span>
+          <span class="score-detail">Standup posted · checklist never updated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide" data-title="CRM">
+      <p class="eyebrow">Contacts sheet · reviewed this morning</p>
+      <h2>CRM is a directory, not a send list</h2>
+      <ul>
+        <li><strong>145 rows:</strong> 127 elementary schools + 18 libraries</li>
+        <li>All <strong>Not Started</strong> · no churches · no middle/high</li>
+        <li>Plano High counselor emails are strong — use those for Monday</li>
+        <li>Libraries wait until <strong>Dec 22</strong> · zero cold sends today</li>
+      </ul>
+      <p class="note">Jerry’s Day 2: freeze a working 15, mark a top 10, rank 5 schools, draft only.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide" data-title="Checklist">
+      <p class="eyebrow">Master sprint checklist</p>
+      <h2>Every status is still “todo”</h2>
+      <ul>
+        <li>Last edit: last night’s import — Adhav owns live statuses today</li>
+        <li>Mark what actually landed (Drive, purpose sentence, CRM import)</li>
+        <li><strong>L2 SOS name check</strong> moves to <strong>Jerry</strong> — Aarnav stays off Texas SOS</li>
+      </ul>
+      <div class="callout">A silent checklist is a lie. Update it before anyone starts the work block.</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide" data-title="Critical path">
+      <p class="eyebrow">Legal · stretch</p>
+      <h2>File Form 202 only if ready</h2>
+      <div class="seq">
+        <span class="now">Form 202</span>
+        <span class="arrow">→</span>
+        <span>EIN</span>
+        <span class="arrow">→</span>
+        <span>Bylaws + board</span>
+        <span class="arrow">→</span>
+        <span>1023-EZ</span>
+      </div>
+      <ul>
+        <li>Need: adult call · Texas street address · consent · ~$25 · name is <strong>Beyond The Formula</strong></li>
+        <li>Krish finalizes purpose + dissolution for the certificate</li>
+        <li>Adhav QAs the packet · <strong>parent submits</strong></li>
+      </ul>
+      <div class="callout">No invented addresses. If the call slips, mark L5 blocked and finish student-prep fields.</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide" data-title="Rules">
+      <p class="eyebrow">Guardrails</p>
+      <h2>Rules we still don’t break</h2>
+      <ul>
+        <li><strong>Parent files; students prep</strong> — no student submits Form 202</li>
+        <li><strong>No “tax-deductible”</strong> until the IRS determination letter</li>
+        <li><strong>Aarnav off Texas SOS</strong> — Jerry does the public name search only</li>
+        <li><strong>No cold outreach today</strong> — first counselor emails are Monday</li>
+      </ul>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide" data-title="Day 2 ownership">
+      <p class="eyebrow">Today · ~1.5–2 hrs</p>
+      <h2>Day 2 — who owns what</h2>
+      <div>
+        <div class="owner-row">
+          <span class="owner-name">Guhan</span>
+          <span class="owner-task">Adult call · Form 202 fields · parent review</span>
+        </div>
+        <div class="owner-row">
+          <span class="owner-name">Adhav</span>
+          <span class="owner-task">Standup · honest checklist · packet QA · save certificate if filed</span>
+        </div>
+        <div class="owner-row">
+          <span class="owner-name">Aarnav</span>
+          <span class="owner-task">Drive/Legal access · packet folder · Community/Church CRM tabs</span>
+        </div>
+        <div class="owner-row">
+          <span class="owner-name">Krish</span>
+          <span class="owner-task">Purpose + dissolution finalize · bylaws v1 fixes · one-pager</span>
+        </div>
+        <div class="owner-row">
+          <span class="owner-name">Jerry</span>
+          <span class="owner-task">SOS name notes · working 15 · top 5 schools · drafts, no sends</span>
+        </div>
+      </div>
+      <p class="note">Full checklists are in today’s DMs — not this meeting.</p>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide" data-title="Monday five">
+      <p class="eyebrow">Outreach · research only</p>
+      <h2>Monday’s five are schools</h2>
+      <ul>
+        <li>Already send-ready in CRM: <strong>Wyatt · Skaggs · Andrews · Harrington</strong></li>
+        <li>Pick a fifth complete Plano High campus (higher-need if you can tell)</li>
+        <li>Davis / Haggard / Parr / Schimelpfenig = <strong>Dec 22 libraries</strong></li>
+      </ul>
+      <p class="note">Draft the counselor email. Do not hit send until Dec 21.</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide" data-title="Bylaws">
+      <p class="eyebrow">Krish · before Dec 21 v2</p>
+      <h2>Bylaws v1 — fix these</h2>
+      <ul>
+        <li>“Board of Members” → <strong>Board of Directors</strong> · no voting members</li>
+        <li>Fill meetings: <strong>at least annually</strong> · restore quorum / terms</li>
+        <li>Keep unpaid directors/officers for <strong>this corporation</strong> (not chapters-only)</li>
+        <li>Name is <strong>Beyond The Formula</strong> · address blanks stay blank until the parent call</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide" data-title="Where work lives">
+      <p class="eyebrow">Source of truth</p>
+      <h2>Drive is live — use it</h2>
+      <ul>
+        <li>Root + CRM + inventory + checklist + bylaws Doc are in Drive</li>
+        <li><strong>/Legal</strong> = parent + Guhan + Adhav only</li>
+        <li>Discord <strong>#nonprofit-sprint</strong> for DONE replies by ~10pm CT</li>
+      </ul>
+      <p class="note">Slack zip was Day 1 daytime only. Don’t keep working from stale copies.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide" data-title="Close">
+      <p class="eyebrow">Close</p>
+      <h2>Questions → then the block</h2>
+      <p class="big-close">Any blocker that would stop Form 202 or today’s 2-hour block?</p>
+      <ul>
+        <li>Adhav: standup + checklist first</li>
+        <li>Guhan: adult call is the critical path</li>
+        <li>DONE replies by ~10pm CT</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide" data-title="Open next">
+      <p class="eyebrow">After this meeting</p>
+      <h2>Open these next</h2>
+      <ul>
+        <li>Your Day 2 DM — that’s the task list</li>
+        <li>Drive root · CRM · checklist Sheet</li>
+        <li>Discord <strong>#nonprofit-sprint</strong> — standup then work</li>
+      </ul>
+      <p class="note">Tomorrow (Dec 20): program design + forms. Still no cold emails.</p>
+    </section>
+
+    <div class="footer-bar">
+      <span class="brand">Beyond The Formula</span>
+      <span class="progress" id="progress" aria-hidden="true"></span>
+      <span id="counter">1 / 13</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> or click</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const counter = document.getElementById("counter");
+      const progress = document.getElementById("progress");
+      let i = 0;
+
+      function render() {
+        slides.forEach((s, n) => s.classList.toggle("active", n === i));
+        counter.textContent = (i + 1) + " / " + slides.length;
+        progress.innerHTML = slides
+          .map((_, n) => '<span class="dot' + (n === i ? " on" : "") + '"></span>')
+          .join("");
+        document.title =
+          "BTF Day 2 — " + (slides[i].dataset.title || "Slide") + " (" + (i + 1) + "/" + slides.length + ")";
+      }
+
+      function go(delta) {
+        i = Math.max(0, Math.min(slides.length - 1, i + delta));
+        render();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          go(1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          go(-1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          i = 0;
+          render();
+        } else if (e.key === "End") {
+          e.preventDefault();
+          i = slides.length - 1;
+          render();
+        }
+      });
+
+      document.querySelector(".deck").addEventListener("click", (e) => {
+        if (e.target.closest(".footer-bar")) return;
+        const mid = window.innerWidth / 2;
+        go(e.clientX >= mid ? 1 : -1);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
