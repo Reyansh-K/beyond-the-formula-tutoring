@@ -15,10 +15,11 @@ import { RequestPage } from '@/pages/RequestPage'
 import { ResourcesPage } from '@/pages/ResourcesPage'
 import { SessionsPage } from '@/pages/SessionsPage'
 import { PastSessionsPage } from '@/pages/PastSessionsPage'
+import { ProgramsPage } from '@/pages/ProgramsPage'
 import { QuestionsDetailPage, QuestionsListPage } from '@/pages/QuestionsPage'
 import { CourseDetailPage, CoursesListPage } from '@/pages/CoursesPage'
 import { MentorProfilePage, MentorsAboutPage } from '@/pages/MentorsAboutPage'
-import { StudentHubPage, StudentSubjectPage } from '@/pages/StudentHubPage'
+import { StudentAreaPage, StudentHubPage, StudentSubjectPage } from '@/pages/StudentHubPage'
 import { StudentMySessionsPage } from '@/pages/StudentMySessionsPage'
 import { TermsOfServicePage } from '@/pages/TermsOfServicePage'
 import { Unit1TestPage } from '@/pages/Unit1TestPage'
@@ -37,7 +38,10 @@ export default function App() {
                 <Layout>
                   <Routes>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/programs" element={<ProgramsPage />} />
                     <Route path="/students" element={<StudentHubPage />} />
+                    <Route path="/students/math" element={<StudentAreaPage />} />
+                    <Route path="/students/science" element={<StudentAreaPage />} />
                     <Route path="/students/resources" element={<ResourcesPage />} />
                     <Route path="/students/resources/:subjectSlug" element={<ResourcesPage />} />
                     <Route path="/students/my-sessions" element={<StudentMySessionsPage />} />

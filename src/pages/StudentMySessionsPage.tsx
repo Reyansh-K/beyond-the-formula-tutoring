@@ -5,7 +5,7 @@ import { PageBack } from '@/components/PageBack'
 import { RecordingsCarousel, recordingItemsFromSlots } from '@/components/RecordingsCarousel'
 import { StatusPill } from '@/components/StatusPill'
 import { useAuth } from '@/lib/auth'
-import { formatDate } from '@/lib/hooks'
+import { formatDate, formatSessionWhen } from '@/lib/hooks'
 import { useMessageInbox } from '@/lib/messageInbox'
 import { recordingOpenHref } from '@/lib/sessionLinks'
 import { formatSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
@@ -39,8 +39,7 @@ function slotLine(
   const join = slot.meeting_url?.trim()
   return (
     <>
-      <strong>{formatDate(slot.session_date)}</strong>
-      {slot.time_note ? ` · ${slot.time_note}` : ''}
+      <strong>{formatSessionWhen(slot.session_date, slot.time_note)}</strong>
       {' — '}
       {formatSlotTopics(slot, 'Session')}
       {opts?.mentorLabel ? ` · ${opts.mentorLabel}` : ''}

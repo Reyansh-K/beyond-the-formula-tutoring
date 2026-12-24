@@ -35,6 +35,40 @@ export const RESOURCE_KIND_LABELS: Record<ResourceKind, string> = {
 
 const YOUTUBE_CHANNEL = 'https://www.youtube.com/@beyondtheformulatutoring'
 
+export type HubAreaSlug = 'math' | 'science'
+
+export interface HubArea {
+  slug: HubAreaSlug
+  name: string
+  shortName: string
+  description: string
+  subjectSlugs: string[]
+}
+
+export const HUB_AREAS: HubArea[] = [
+  {
+    slug: 'math',
+    name: 'Math',
+    shortName: 'Math',
+    description:
+      'Free courses in Precalculus, SAT Math, Algebra, and Calculus — live sessions, recordings, and practice.',
+    subjectSlugs: ['precal', 'sat', 'algebra', 'calculus'],
+  },
+  {
+    slug: 'science',
+    name: 'Science',
+    shortName: 'Science',
+    description:
+      'STEM courses will live here (biology, chemistry, physics). Browse Math in the meantime.',
+    subjectSlugs: [],
+  },
+]
+
+export function getHubArea(slug: string | undefined | null): HubArea | undefined {
+  if (!slug) return undefined
+  return HUB_AREAS.find((a) => a.slug === slug)
+}
+
 export const SUBJECTS: Subject[] = [
   {
     slug: 'precal',

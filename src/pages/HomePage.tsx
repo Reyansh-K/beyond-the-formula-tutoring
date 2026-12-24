@@ -241,22 +241,25 @@ export function HomePage() {
             </h1>
             <p className="hero-tagline">Math is beyond the formula.</p>
             <p>
-              <strong>Beyond The Formula</strong> is a free nonprofit tutoring app for math and STEM.
-              Our purpose is to help students build real understanding through courses and bootcamps,
-              live help with volunteer mentors, past-session recordings, open questions, and free
-              practice resources — not just memorizing formulas. Anyone can browse the student hub
-              without signing in. Sign in to enroll and unlock recordings.
+              <strong>Beyond The Formula</strong> is a free nonprofit for math and STEM: live help
+              with volunteer mentors, courses, recordings, and practice resources—with priority for
+              students who cannot afford paid tutoring. We also collect lightly used textbooks for
+              underfunded schools. Browse the student hub without signing in; sign in to enroll and
+              unlock recordings.
             </p>
             <div className="btn-group">
               <Link className="btn btn-primary btn-lg" to="/students">
                 Enter Students <span aria-hidden="true">→</span>
               </Link>
+              <Link className="btn btn-secondary btn-lg" to="/programs">
+                Programs &amp; referrals
+              </Link>
               {isApprovedTutor ? (
-                <Link className="btn btn-secondary btn-lg" to="/mentors/dashboard">
+                <Link className="btn btn-ghost btn-lg" to="/mentors/dashboard">
                   Open Workspace
                 </Link>
               ) : (
-                <Link className="btn btn-secondary btn-lg" to="/mentors/join">
+                <Link className="btn btn-ghost btn-lg" to="/mentors/join">
                   Become a mentor
                 </Link>
               )}
@@ -425,8 +428,8 @@ export function HomePage() {
           <h2 id="offer-heading">What you can do</h2>
         </div>
         <p className="lead">
-          Everything starts in the student hub. Pick a subject, then open courses, the schedule, past
-          sessions, questions, or resources from there.
+          Everything starts in the student hub. Choose Math or Science, then open a course for
+          live sessions, recordings, questions, and practice.
         </p>
         <AnimatedContent className="card-grid cols-2 offer-grid" stagger={0.1} distance={36}>
           {OFFERS.map((o) => (
@@ -458,8 +461,9 @@ export function HomePage() {
           <div className="callout callout-brand cta-band">
             <h2>Ready to learn beyond the formula?</h2>
             <p className="muted">
-              Start at the student hub to pick a subject — you will see courses, schedules, and past
-              sessions that actually have content. Sign in when you want to enroll.
+              Start at the student hub — Math or Science, then the course you need. Sign in when
+              you want to enroll. Tutoring is free. We are applying for 501(c)(3) status; donations
+              are not represented as tax-deductible until an IRS determination letter arrives.
             </p>
             <div className="btn-group">
               <Link className="btn btn-primary" to="/students">

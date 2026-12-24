@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { PageBack } from '@/components/PageBack'
 import { useAuth } from '@/lib/auth'
 import { useTopics } from '@/lib/hooks'
-import { supabase, youtubeChannelUrl } from '@/lib/supabase'
+import { isSupabaseConfigured, supabase, youtubeChannelUrl } from '@/lib/supabase'
 
 export function RequestPage() {
   const { user } = useAuth()
@@ -25,20 +25,32 @@ export function RequestPage() {
     setError(null)
     setOk(false)
 
-    const { error: err } = await supabase.from('session_requests').insert({
-      student_id: user.id,
-      topic_id: topicId,
-      preferred_date: preferredDate,
-      note: note.trim(),
-      watched_recording: watchedRecording,
-      status: 'open',
-    })
+    const { data: inserted, error: err } = await supabase
+      .from('session_requests')
+      .insert({
+        student_id: user.id,
+        topic_id: topicId,
+        preferred_date: preferredDate,
+        note: note.trim(),
+        watched_recording: watchedRecording,
+        status: 'open',
+      })
+      .select('id')
+      .single()
 
-    setBusy(false)
     if (err) {
+      setBusy(false)
       setError(err.message)
       return
     }
+
+    if (isSupabaseConfigured && inserted?.id) {
+      await supabase.functions.invoke('notify-session-request', {
+        body: { request_id: inserted.id },
+      })
+    }
+
+    setBusy(false)
     setOk(true)
     setNote('')
   }

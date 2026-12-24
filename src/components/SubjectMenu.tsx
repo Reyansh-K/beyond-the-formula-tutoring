@@ -16,14 +16,17 @@ export function SubjectMenu({
   getHref,
   activeSlug,
   optionsId = 'subject-options',
+  slugs,
 }: {
   getHref: (slug: string) => string
   activeSlug?: string
   optionsId?: string
+  slugs?: string[]
 }) {
   const navigate = useNavigate()
   const location = useLocation()
   const { subjects } = useSubject()
+  const list = slugs?.length ? subjects.filter((s) => slugs.includes(s.slug)) : subjects
   const [live, setLive] = useState<Record<string, SubjectLiveStats> | null>(null)
 
   useEffect(() => {
@@ -47,7 +50,7 @@ export function SubjectMenu({
 
   return (
     <div className="card-grid cols-2">
-      {subjects.map((s) => {
+      {list.map((s) => {
         const selected = activeSlug === s.slug
         const stats = hubStatsFor(
           s,

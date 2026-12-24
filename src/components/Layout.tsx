@@ -82,6 +82,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <NavLink className={({ isActive }) => navClass('btn btn-ghost', isActive)} to="/" end>
               Home
             </NavLink>
+            <NavLink className={({ isActive }) => navClass('btn btn-ghost', isActive)} to="/programs">
+              Programs
+            </NavLink>
             <Link
               to="/students"
               data-tour="student-hub"
@@ -213,12 +216,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </Link>
             <p className="footer-tagline">Math is beyond the formula.</p>
             <p className="footer-mission">
-              Free nonprofit math &amp; STEM tutoring that teaches concepts, not memorization.
+              Free math &amp; STEM tutoring for students who need it most, plus textbook
+              redistribution to underfunded schools.
             </p>
           </div>
           <nav className="footer-col" aria-label="Learn">
             <h2>Learn</h2>
             <Link to="/students">Student hub</Link>
+            <Link to="/programs">Programs</Link>
             <Link to="/mentors">Meet mentors</Link>
             <a href={youtubeChannelUrl} rel="noopener noreferrer">
               Watch lessons
@@ -226,6 +231,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
           <nav className="footer-col" aria-label="Get involved">
             <h2>Get involved</h2>
+            <Link to="/programs">Priority tutoring &amp; books</Link>
             {isApprovedTutor ? (
               <Link to="/mentors/dashboard">Workspace</Link>
             ) : (
